@@ -295,6 +295,10 @@ function BuilderWorkspace() {
         </div>
       </main>
 
+      <footer className="no-print mx-auto max-w-7xl px-4 sm:px-6 pt-2 text-center text-[11px] text-zinc-500">
+        Created by Shourya Verma
+      </footer>
+
     </div>
   );
 }

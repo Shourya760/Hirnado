@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -16,7 +16,6 @@ import {
 import { ResumeProvider } from "./context/ResumeContext.jsx";
 import { useResume } from "./context/useResume.js";
 import Navbar from "./components/Navbar";
-import ImportDialog from "./components/ImportDialog";
 import ResumeSheet from "./components/ResumeSheet";
 import BasicsEditor from "./components/editor/BasicsEditor";
 import EducationEditor from "./components/editor/EducationEditor";
@@ -50,14 +49,11 @@ function BuilderWorkspace() {
     updateCustomSection,
     removeCustomSection,
     moveSectionOrder,
-    loadRandomSample,
     resetToEmpty,
-    importResumeData,
   } = useResume();
 
   const [activeSection, setActiveSection] = useState("basics");
   const [mobileTab, setMobileTab] = useState("resume");
-  const importDialogRef = useRef(null);
 
   const sectionOrder = resume.theme?.sectionOrder || [];
   const customSections = resume.customSections || [];
@@ -119,8 +115,6 @@ function BuilderWorkspace() {
         theme={resume.theme}
         onUpdateTheme={updateTheme}
         onAddSection={handleAddSection}
-        onRandomSample={loadRandomSample}
-        onOpenImport={() => importDialogRef.current?.showModal()}
         onExportPdf={handleExportPdf}
       />
 
@@ -293,7 +287,6 @@ function BuilderWorkspace() {
                   updateTheme={updateTheme}
                   moveSectionOrder={moveSectionOrder}
                   onAddCustomSection={handleAddSection}
-                  loadRandomSample={loadRandomSample}
                   resetToEmpty={resetToEmpty}
                 />
               )}
@@ -302,14 +295,6 @@ function BuilderWorkspace() {
         </div>
       </main>
 
-      <ImportDialog
-        dialogRef={importDialogRef}
-        resume={resume}
-        onImport={(parsed) => {
-          importResumeData(parsed);
-          setActiveSection("basics");
-        }}
-      />
     </div>
   );
 }

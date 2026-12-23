@@ -2,7 +2,6 @@ import { useState } from "react";
 import ResumeContext from "./context.js";
 import {
   EMPTY_RESUME,
-  getRandomSampleResume,
   getStoredResume,
   normalizeResume,
   saveStoredResume,
@@ -87,9 +86,7 @@ export function ResumeProvider({ children }) {
     updateTheme({ sectionOrder: moveItem(order, idx, direction) });
   };
 
-  const loadRandomSample = () => commit(getRandomSampleResume());
   const resetToEmpty = () => commit(EMPTY_RESUME);
-  const importResumeData = (parsed) => commit(parsed);
 
   return (
     <ResumeContext.Provider
@@ -106,9 +103,7 @@ export function ResumeProvider({ children }) {
         updateCustomSection,
         removeCustomSection,
         moveSectionOrder,
-        loadRandomSample,
         resetToEmpty,
-        importResumeData,
       }}
     >
       {children}

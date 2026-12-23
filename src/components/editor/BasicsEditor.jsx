@@ -32,7 +32,7 @@ export default function BasicsEditor({ resume, updateBasics }) {
           autoComplete="name"
           value={b.fullName}
           onChange={(e) => updateBasics({ fullName: e.target.value })}
-          placeholder="Shourya Verma"
+          placeholder="Raman Kapoor"
         />
         <Field
           id="location"
@@ -64,7 +64,7 @@ export default function BasicsEditor({ resume, updateBasics }) {
           autoComplete="tel"
           value={b.phone}
           onChange={(e) => updateBasics({ phone: e.target.value })}
-          placeholder="9997175856"
+          placeholder="98XXXXXXXX"
         />
         <Field
           id="linkedin"

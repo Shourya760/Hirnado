@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Eye, EyeOff, Plus, RotateCcw, Shuffle } from "lucide-react";
+import { ArrowDown, ArrowUp, Eye, EyeOff, Plus, RotateCcw } from "lucide-react";
 import { BUILTIN_SECTION_LABELS, FONT_SIZES, FONT_STYLES } from "../../utils/storage";
 
 export default function FormatEditor({
@@ -6,7 +6,6 @@ export default function FormatEditor({
   updateTheme,
   moveSectionOrder,
   onAddCustomSection,
-  loadRandomSample,
   resetToEmpty,
 }) {
   const theme = resume.theme;
@@ -125,14 +124,6 @@ export default function FormatEditor({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-zinc-100">
-        <button
-          type="button"
-          onClick={loadRandomSample}
-          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#4639C9] hover:underline cursor-pointer"
-        >
-          <Shuffle size={12} aria-hidden="true" />
-          <span>Random Sample Resume</span>
-        </button>
         <button
           type="button"
           onClick={resetToEmpty}
